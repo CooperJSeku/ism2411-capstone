@@ -1,0 +1,114 @@
+===== RAW DATA =====
+Raw shape: (5000, 8)
+   Invoice Number Invoice Date  ... Payment Terms  Days To Pay
+0           20001   2025-01-01  ...        Net 60         64.0
+1           20002   2025-01-01  ...        Net 30         39.0
+2           20003   2025-01-01  ...        Net 30         25.0
+3           20004   2025-01-01  ...        Net 30         21.0
+4           20005   2025-01-01  ...        Net 15         19.0
+
+[5 rows x 8 columns]
+
+Missing values:
+Invoice Number        0
+Invoice Date         29
+Vendor                0
+Expense Category      0
+Department          103
+Amount                0
+Payment Terms         0
+Days To Pay          96
+dtype: int64
+
+===== CLEANING RESULTS =====
+Clean shape: (4960, 8)
+
+Remaining missing values:
+invoice_number       0
+invoice_date        42
+vendor               0
+expense_category     0
+department           0
+amount               0
+payment_terms        0
+days_to_pay         97
+dtype: int64
+
+===== DESCRIPTIVE SUMMARY =====
+        invoice_number                invoice_date                 vendor expense_category department        amount payment_terms  days_to_pay  expected_days late_payment
+count      4960.000000                        4918                   4960             4960       4960   4960.000000          4960  4863.000000    4960.000000         4960
+unique             NaN                         NaN                     16               10          7           NaN             3          NaN            NaN            2
+top                NaN                         NaN  Suncoast Travel Group           Travel      Sales           NaN        Net 30          NaN            NaN        False
+freq               NaN                         NaN                    456              905       1063           NaN          2347          NaN            NaN         3277
+mean      22480.500000  2025-07-04 02:44:50.849939                    NaN              NaN        NaN   4052.877716           NaN    31.620810      31.687500          NaN
+min       20001.000000         2025-01-01 00:00:00                    NaN              NaN        NaN -15721.780000           NaN     0.000000      15.000000          NaN
+25%       21240.750000         2025-03-24 00:00:00                    NaN              NaN        NaN    301.297500           NaN    21.000000      15.000000          NaN
+50%       22480.500000         2025-07-03 00:00:00                    NaN              NaN        NaN   1049.910000           NaN    29.000000      30.000000          NaN
+75%       23720.250000         2025-10-13 00:00:00                    NaN              NaN        NaN   4465.832500           NaN    40.000000      30.000000          NaN
+max       24960.000000         2025-12-31 00:00:00                    NaN              NaN        NaN  60163.150000           NaN    83.000000      60.000000          NaN
+std        1431.972998                         NaN                    NaN              NaN        NaN   6902.766156           NaN    16.301476      16.111602          NaN
+
+Total invoice amount:
+$20,102,273.47
+
+Average invoice amount:
+$4,052.88
+
+Median invoice amount:
+$1,049.91
+
+===== QUESTION 1 =====
+Which expense categories account for the most spending?
+expense_category
+Software           5976033.48
+Consulting         5374082.31
+Equipment          3344116.86
+Marketing          2827927.26
+Travel             1156828.39
+Utilities           933012.62
+Meals               203360.65
+Office Supplies     150896.79
+Sofware             126790.53
+Office Suplies        9224.58
+
+Percentage of net invoice amounts:
+expense_category
+Software           29.73
+Consulting         26.73
+Equipment          16.64
+Marketing          14.07
+Travel              5.75
+Utilities           4.64
+Meals               1.01
+Office Supplies     0.75
+Sofware             0.63
+Office Suplies      0.05
+
+===== QUESTION 2 =====
+Which vendors receive the most money?
+vendor
+Ledgerly Cloud           3408016.92
+Northgate Consulting     2970775.35
+Cobalt Software Co       2694807.09
+Meridian Advisory        2403306.96
+Redfern Equipment        1758724.12
+Ironwood Machinery       1585392.74
+Palm Street Creative     1513542.30
+Lighthouse Media         1314384.96
+Skyway Air Partners       579822.66
+Suncoast Travel Group     577005.73
+
+Top 10 vendors' share of net invoice amounts: 93.55%
+
+===== QUESTION 3 =====
+Which payment terms have the highest late payment rate?
+               total_invoices  late_invoices  average_days  late_rate
+payment_terms                                                        
+Net 15                   1521            771         19.36      50.69
+Net 30                   2312            646         28.02      27.94
+Net 60                   1030            266         57.80      25.83
+
+===== CAPSTONE COMPLETE =====
+Clean data saved to data/clean_data.csv
+Charts saved in the charts folder.
+All three business questions have been analyzed.
