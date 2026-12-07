@@ -37,3 +37,7 @@ python3 create_report.py
 
 ## Presentation Video
 YouTube link: ADD YOUR YOUTUBE VIDEO LINK HERE
+
+
+## AI Usage
+I used AI to help me make some of the graphs and help me understand the business questions not choose them
